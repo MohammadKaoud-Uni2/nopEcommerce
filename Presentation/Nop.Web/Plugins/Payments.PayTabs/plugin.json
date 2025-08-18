@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Payment methods",
+  "FriendlyName": "PayTabs Commerce",
+  "SystemName": "Payments.PayTabs",
+  "Version": "1.00",
+  "SupportedVersions": [ "4.60" ],
+  "Author": "PayTabs team",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.PayTabs.dll",
+  "Description": "This plugin allows paying with PayTabs"
+}

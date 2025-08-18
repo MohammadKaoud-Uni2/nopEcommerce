@@ -1,0 +1,155 @@
+﻿@model PaymentInfoModel
+
+<div class="payment-info-loading" style="display: none;">
+    <div id="ajaxBusy"><p><img src="../Themes/DefaultClean/Content/images/loading.gif"></p></div>
+</div>
+
+
+<script asp-location="Footer">
+    $(document).ready(function () {
+        $('.payment-info-next-step-button').hide();
+        $('.payment-info-loading').show();
+
+        var url = "@(Model.RedirectUrl)";
+        if (url) {
+            window.open(url, '_self');
+        }
+
+        $(document).on('accordion_section_opened', function (data) {
+            console.log(data.currentSectionId);
+            if (data.currentSectionId != 'opc-payment_info') {
+                $('.payment-info-next-step-button').show();
+            }
+        });
+    });
+</script>
+@if (orderSettings.OnePageCheckoutEnabled)
+{
+    @NopHtml.GenerateInlineScripts(ResourceLocation.Footer)
+}
+
+@* @model PaymentInfoModel
+
+@{
+    NopHtml.AddInlineScriptParts(ResourceLocation.Head, "https://secure.paytabs.sa/payment/js/paylib.js");
+    //NopHtml.AddScriptParts(ResourceLocation.Head, "https://secure.paytabs.sa/payment/js/paylib.js", "", true);
+
+}
+
+<div class="payment-info">
+    <div class="payment-details">
+        <h4>Credit Card Information</h4>
+        <div class="form-group">
+            <input type="text" class="form-control" asp-for="CardNumber" placeholder="1234 5678 9012 3456" />
+            <span asp-validation-for="CardNumber"></span>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label>Expiry Month</label>
+                <input type="text" class="form-control" asp-for="Month" placeholder="MM" maxlength="2" />
+                <span asp-validation-for="Month"></span>
+            </div>
+            <div class="form-group col-md-6">
+                <label>Expiry Year</label>
+                <input type="text" class="form-control" asp-for="Year" placeholder="YYYY" maxlength="4" />
+                <span asp-validation-for="Year"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Security Code (CVV)</label>
+            <input type="text" class="form-control" asp-for="Cvv" placeholder="123" maxlength="4" />
+            <span asp-validation-for="Cvv"></span>
+        </div>
+        <div id="payment-errors" class="text-danger"></div>
+    </div>
+
+
+</div>
+
+<script>
+    $(function(){
+          var paymentForm = document.getElementById('co-payment-info-form');
+            try {
+                console.log('@Model.ClientKey');
+                paylib.inlineForm({
+                    'key': '@Model.ClientKey',
+                    'form': paymentForm,
+                    'autoSubmit': true,
+                    'callback': function(response) {
+                        var errorContainer = document.getElementById('payment-errors');
+                        errorContainer.innerHTML = '';
+
+                        if (response.error) {
+                            paylib.handleError(errorContainer, response);
+                            // Prevent form submission on error
+                            return false;
+                        }
+                    }
+                });
+
+
+            } catch (error) {
+                console.error('Error initializing PayTabs form:', error);
+            }
+    });
+</script>
+
+
+<style>
+    .payment-info {
+        /* margin: 20px 0; */
+    }
+
+    .payment-details {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 5px;
+        border: 1px solid #dee2e6;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+        .form-control:focus {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+    .form-row {
+        display: flex;
+        margin-right: -5px;
+        margin-left: -5px;
+    }
+
+        .form-row .form-group {
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+
+    .col-md-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    #payment-errors {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+</style> *@
+
